@@ -1,0 +1,20 @@
+import time
+
+while not is_stopped():
+    clear() # Reset layar hanya saat ganti frame
+    print(r"_________")
+    print(r"\_   ___ \  ____")
+    print(r"/    \  \/ /  _ \ ")
+    print(r"\     \___(  <_> )")
+    print(r" \______  /\____/")
+    print(r"        \/")
+    time.sleep(0.5)
+    
+    clear()
+    print(r"                           .__")
+    print(r"                      ____ |  |")
+    print(r"                     /  _ \|  |")
+    print(r"                    (  <_> )  |__")
+    print(r"                     \____/|____/")
+    time.sleep(0.5)
+

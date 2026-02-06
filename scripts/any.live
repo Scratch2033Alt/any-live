@@ -1,0 +1,44 @@
+import pyfiglet
+import time
+import codecs
+
+# Ambil 'text' langsung dari global namespace (hasil exec_globals.update)
+# Jika tidak ada, coba ambil params t1, t2, dll.
+raw_text = globals().get('text')
+
+if raw_text:
+    # Decode \n mentah agar jadi newline beneran
+    processed_text = codecs.decode(raw_text, 'unicode_escape')
+    texts = [line for line in processed_text.splitlines() if line.strip()]
+else:
+    # Cari t1, t2, t3... di globals()
+    # Kita filter semua variabel global yang polanya 't' + angka
+    text_keys = sorted([k for k in globals().keys() if k.startswith('t') and k[1:].isdigit()])
+    texts = [globals().get(k) for k in text_keys]
+
+# Default jika tidak ada parameter sama sekali
+if not texts:
+    texts = ["No", "Text?"]
+
+fig = pyfiglet.Figlet(font='slant')
+
+def get_empty_figlet(text):
+    rendered = fig.renderText(text)
+    return "\n".join([" " * len(line) for line in rendered.splitlines()])
+
+try:
+    while not is_stopped(): # is_stopped sudah ada di exec_globals 
+        for i in range(len(texts)):
+            if is_stopped(): break
+            
+            clear() # clear() sudah ada di exec_globals 
+            for j in range(len(texts)):
+                if i == j:
+                    print(fig.renderText(texts[j]))
+                else:
+                    print(get_empty_figlet(texts[j]))
+            
+            time.sleep(0.5)
+finally:
+    # Mengikuti instruksi kamu: selalu pastikan tidak ada file menggantung
+    pass
